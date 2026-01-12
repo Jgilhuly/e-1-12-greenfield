@@ -1,0 +1,222 @@
+---
+alwaysApply: true
+---
+
+# EXL Analytics Application Style Guide
+
+## Overview
+This style guide ensures consistency across the analytics web application, aligning with EXL's brand identity and professional standards for enterprise data visualization applications.
+
+## Brand Colors
+
+### Primary Palette
+- **Primary Blue**: `#0066CC` - Main brand color for primary actions, headers, and key elements
+- **Accent Orange**: `#FF6600` - Used for highlights, CTAs, and important data points
+- **Dark Blue**: `#003366` - For text, borders, and depth
+- **Light Blue**: `#E6F2FF` - Backgrounds and subtle highlights
+
+### Neutral Palette
+- **Charcoal**: `#2C3E50` - Primary text color
+- **Slate Gray**: `#5D6D7E` - Secondary text
+- **Light Gray**: `#ECF0F1` - Backgrounds and dividers
+- **White**: `#FFFFFF` - Card backgrounds and contrast
+
+### Status Colors
+- **Success Green**: `#27AE60`
+- **Warning Yellow**: `#F39C12`
+- **Error Red**: `#E74C3C`
+- **Info Blue**: `#3498DB`
+
+## Typography
+
+### Font Families
+- **Primary**: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
+- **Monospace**: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', monospace (for data/code)
+
+### Font Sizes
+- **H1**: 2.5rem (40px) - Page titles
+- **H2**: 2rem (32px) - Section headers
+- **H3**: 1.5rem (24px) - Card titles
+- **H4**: 1.25rem (20px) - Subsection headers
+- **Body**: 1rem (16px) - Default text
+- **Small**: 0.875rem (14px) - Secondary text, labels
+- **Tiny**: 0.75rem (12px) - Chart labels, metadata
+
+### Font Weights
+- **Bold**: 700 - Headings, emphasis
+- **Semibold**: 600 - Subheadings, labels
+- **Regular**: 400 - Body text
+- **Light**: 300 - Large display text
+
+## Component Patterns
+
+### Cards
+- Use rounded corners: `border-radius: 0.5rem` (8px)
+- Subtle shadow: `box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1)`
+- White background with padding: `1.5rem`
+- Border: `1px solid #ECF0F1` (optional)
+
+### Buttons
+- Primary: Blue background (`#0066CC`), white text, padding `0.75rem 1.5rem`
+- Secondary: White background, blue border/text (`#0066CC`), same padding
+- Hover states: 10% darker/lighter than base color
+- Disabled: 50% opacity, cursor not-allowed
+
+### Charts
+- Use consistent color schemes across all charts
+- Primary data series: `#0066CC` (blue)
+- Secondary data series: `#FF6600` (orange)
+- Tertiary: `#27AE60` (green)
+- Grid lines: Light gray (`#ECF0F1`), subtle
+- Tooltips: Dark background with white text, rounded corners
+
+### Tables
+- Alternating row backgrounds: White and `#F8F9FA`
+- Header: `#0066CC` background, white text, semibold
+- Borders: `1px solid #ECF0F1`
+- Hover: Light blue highlight (`#E6F2FF`)
+
+## Spacing System
+
+Use a consistent 8px base unit:
+- **xs**: 0.25rem (4px)
+- **sm**: 0.5rem (8px)
+- **md**: 1rem (16px)
+- **lg**: 1.5rem (24px)
+- **xl**: 2rem (32px)
+- **2xl**: 3rem (48px)
+- **3xl**: 4rem (64px)
+
+## Layout Guidelines
+
+### Grid System
+- Use CSS Grid or Tailwind's grid system
+- Dashboard cards: Minimum width 300px, maximum 1fr
+- Responsive breakpoints:
+  - Mobile: < 640px (single column)
+  - Tablet: 640px - 1024px (2 columns)
+  - Desktop: > 1024px (3-4 columns)
+
+### Container Widths
+- Max content width: 1280px
+- Padding: 1.5rem on mobile, 2rem on desktop
+- Sidebar (if used): 280px width
+
+## Code Style
+
+### TypeScript
+- Use strict mode
+- Prefer interfaces over types for object shapes
+- Use `const` assertions for literal types
+- Explicit return types for exported functions
+
+### React Components
+- Use functional components with hooks
+- Extract reusable logic into custom hooks
+- Use `React.memo` for expensive components
+- Prefer named exports over default exports
+
+### Naming Conventions
+- Components: PascalCase (`Dashboard.tsx`, `ChartCard.tsx`)
+- Functions: camelCase (`loadData`, `formatCurrency`)
+- Constants: UPPER_SNAKE_CASE (`MAX_ITEMS`, `API_BASE_URL`)
+- Files: Match component/function name exactly
+
+### File Organization
+```
+components/
+  ├── Dashboard/
+  │   ├── Dashboard.tsx
+  │   ├── Dashboard.test.tsx
+  │   └── index.ts
+  └── ChartCard/
+      ├── ChartCard.tsx
+      └── index.ts
+```
+
+## Accessibility
+
+### Requirements
+- All interactive elements must be keyboard accessible
+- Use semantic HTML (`<button>`, `<nav>`, `<main>`, etc.)
+- Provide ARIA labels for icon-only buttons
+- Ensure color contrast ratios meet WCAG AA standards (4.5:1 for text)
+- Include focus indicators for keyboard navigation
+
+### Chart Accessibility
+- Provide text alternatives for charts
+- Include data tables below charts when possible
+- Use descriptive labels and titles
+- Ensure tooltips are accessible
+
+## Performance
+
+### Best Practices
+- Lazy load chart components
+- Use `React.memo` for chart components
+- Debounce user inputs (filters, search)
+- Implement virtual scrolling for large data tables
+- Optimize images and use Next.js Image component
+
+## Error Handling
+
+### Patterns
+- Display user-friendly error messages
+- Use toast notifications for transient errors
+- Log errors to console in development
+- Provide fallback UI for failed data loads
+- Include retry mechanisms where appropriate
+
+## Dark Mode Support
+
+### Color Adjustments
+- Background: `#1A1D29` (dark blue-gray)
+- Cards: `#252836` (slightly lighter)
+- Text: `#E4E6EB` (light gray)
+- Borders: `#3A3F4B` (subtle gray)
+- Maintain brand colors for charts (adjust opacity if needed)
+
+## Data Visualization
+
+### Chart Best Practices
+- Start y-axis at 0 for bar charts
+- Use consistent date formats (MMM DD, YYYY)
+- Include data labels when space allows
+- Use legends for multiple series
+- Provide clear axis labels with units
+- Use appropriate chart types:
+  - Line charts for time series
+  - Bar charts for comparisons
+  - Pie charts sparingly (max 5-6 categories)
+
+### Number Formatting
+- Currency: `$1,234.56` (USD format)
+- Large numbers: `1.2K`, `1.5M`, `2.3B`
+- Percentages: `45.2%` (one decimal)
+- Decimals: 2 decimal places for currency, 1 for percentages
+
+## Responsive Design
+
+### Mobile Considerations
+- Stack cards vertically
+- Simplify charts (fewer data points if needed)
+- Use horizontal scrolling for wide tables
+- Touch-friendly button sizes (min 44x44px)
+- Collapsible sections for complex dashboards
+
+## Animation & Transitions
+
+### Guidelines
+- Use subtle transitions: `transition: all 0.2s ease-in-out`
+- Avoid excessive animations
+- Prefer CSS transitions over JavaScript animations
+- Use loading skeletons instead of spinners when possible
+- Chart animations: 0.5s ease-out for initial render
+
+## Implementation Notes
+
+- All colors should be defined in Tailwind config for consistency
+- Create a design tokens file for reusable values
+- Use CSS variables for theme support (light/dark mode)
+- Document component props with TypeScript interfaces
+- Include JSDoc comments for complex functions
