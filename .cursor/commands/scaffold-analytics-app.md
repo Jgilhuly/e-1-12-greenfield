@@ -32,6 +32,7 @@ project-root/
 ├── tsconfig.json
 ├── tailwind.config.ts
 ├── postcss.config.js
+├── .gitignore
 └── .env.local.example
 ```
 
@@ -68,7 +69,6 @@ Install the following packages:
 
 ### 6. Style Configuration
 - Configure Tailwind with custom colors matching EXL brand guidelines
-- Set up dark mode support
 - Create responsive grid layouts
 
 ### 7. Main Page Implementation
@@ -79,7 +79,6 @@ Install the following packages:
 
 ## Features to Include
 - Responsive design (mobile, tablet, desktop)
-- Dark mode support
 - Real-time data updates capability
 - Interactive charts with tooltips
 - Data filtering and date range selection

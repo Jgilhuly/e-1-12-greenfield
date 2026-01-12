@@ -1,0 +1,24 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #f7f7f4;
+  --fg: #26251e;
+  --accent: #f54e00;
+  --card: #f2f1ed;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14120b;
+    --fg: #edecec;
+    --accent: #f54e00;
+    --card: #1b1913;
+  }
+}
+
+body {
+  color: var(--fg);
+  background: var(--bg);
+}
